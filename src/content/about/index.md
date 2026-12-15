@@ -23,6 +23,10 @@
 ♾️进步 ~
 :::
 
+:::friend{name="Starry's 星河旅馆" url="https://starryz.top/" avatar="https://avatars.githubusercontent.com/u/363460906?v=4"}
+还没开业的星河旅馆 ~
+:::
+
 :::friend{name="YoSheep's 学习笔记" url="https://yosheep.com/" avatar="https://yosheep.com/img/yeah_circle.jpg"}
 汪汪队立大功 ~
 :::
@@ -48,7 +52,7 @@
 ## 常见问题
 
 :::faq{question="如何交换友链？"}
-可以通过 GitHub Issue 联系我或者 [发送邮件](mailto:patr1ck.xu@outlook.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
+可以通过 GitHub Issue 联系我或者 [发送邮件](mailto:patrick.xuu@outlook.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
 
 ::site-info{name="Xuu Space" url="https://patrickxuu.top" description="Notes on code, ideas, and life by Patrick Xu." avatar="https://www.patrickxuu.top/author/avatar.png"}
 :::

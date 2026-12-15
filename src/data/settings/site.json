@@ -19,12 +19,21 @@
   "socialLinks": {
     "github": "https://github.com/patrickxuu",
     "x": null,
-    "email": "patr1ck.xu@outlook.com",
+    "email": "patrick.xuu@outlook.com",
     "presetOrder": {
       "github": 1,
-      "x": 3,
+      "x": 4,
       "email": 2
     },
-    "custom": []
+    "custom": [
+      {
+        "id": "custom-telegram",
+        "label": "Telegram",
+        "href": "https://t.me/patrick_xuu",
+        "iconKey": "telegram",
+        "visible": true,
+        "order": 3
+      }
+    ]
   }
 }

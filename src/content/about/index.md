@@ -5,7 +5,7 @@
 
 你可以叫我 Patrick 。如果你恰好在此驻足听我吐露心声，我确信这是一段伟大友情的开始。
 
-主包个人认为，自己是个爱好十分广泛且向往自由的 INFJ，从编程 Coding 到四处旅行（Maybe like 数字游民？反正我超爱🥰），从铁路交通爱好者到城市规划学习者，热爱科技、热爱 Apple，喜欢音乐、喜欢播客，爱听彩虹、五月天，也爱玩欧卡、城市天际线、我的世界。至少你总能在你的领域内找到一些我曾经涉足甚至喜爱过的痕迹。而有一点这样的共同话题，何尝不是我们在这繁杂世间的一丝欣喜呢。
+主包个人认为，自己是个爱好十分广泛且向往自由的 INFJ，从编程 Coding 到四处旅行（Maybe like 数字游民？反正我超爱🥰），从铁路交通到城市规划，也热爱科技、热爱 Apple，喜欢音乐、喜欢播客，爱听彩虹、五月天，也爱玩城市天际线、欧卡、我的世界、GTA。至少你总能在你的领域内找到一些我曾经涉足甚至喜爱过的痕迹。而有一点这样的共同话题，何尝不是我们在这繁杂世间的一丝欣喜呢。
 
 如你所见，这可能是我的第三个正式使用的博客站点。我认为自己还是有点强迫症在身上的，不然也不会尝试一个个不同架构的博客框架、不会在换了好几次邮箱之后丢失了原来的 GitHub 账号（庆幸自己的代码做了好多离线备份，还可以 Fork 回来几个自己公开的仓库），甚至自己现在还专门留了一个 iCloud 备忘录叫“强迫症会懂”。
 
@@ -23,8 +23,8 @@
 ♾️进步 ~
 :::
 
-:::friend{name="Starry's 星河旅馆" url="https://starryz.top/" avatar="https://avatars.githubusercontent.com/u/363460906?v=4"}
-还没开业的星河旅馆 ~
+:::friend{name="Starry's 星河旅馆" url="https://www.starryz.top/" avatar="https://www.starryz.top/author/avatar.webp"}
+Starry · Love and Peace
 :::
 
 :::friend{name="YoSheep's 学习笔记" url="https://yosheep.com/" avatar="https://yosheep.com/img/yeah_circle.jpg"}
@@ -52,7 +52,7 @@
 ## 常见问题
 
 :::faq{question="如何交换友链？"}
-可以通过 GitHub Issue 联系我或者 [发送邮件](mailto:patrick.xuu@outlook.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
+可以通过此页面下方的任一方式联系我或者直接点击 [发送邮件](mailto:patrick.xuu@outlook.com?subject=交换友链申请&body=站点名称：%0A链接：%0A简介：%0A头像：)，请附上站点名称、链接、简介和头像。
 
 ::site-info{name="Xuu Space" url="https://patrickxuu.top" description="Notes on code, ideas, and life by Patrick Xu." avatar="https://www.patrickxuu.top/author/avatar.png"}
 :::

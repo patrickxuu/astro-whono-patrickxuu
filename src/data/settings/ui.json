@@ -25,7 +25,6 @@
     "showTags": true,
     "showPrevNext": true,
     "sharePlatforms": [
-      "x",
       "telegram",
       "email",
       "poster",

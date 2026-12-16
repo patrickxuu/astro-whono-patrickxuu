@@ -2,10 +2,10 @@
 {
   title: 微软是个烂软件公司,
   date: 2026-11-25,
-  tags: [ 微软, 体验 ],
+  tags: [ 微软, 体验, 随笔 ],
   draft: false,
   archive: true,
-  badge: 体验
+  badge: 随笔
 }
 ---
 

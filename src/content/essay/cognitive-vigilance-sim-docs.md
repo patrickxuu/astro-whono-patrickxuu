@@ -2,7 +2,7 @@
 {
   title: 认知性警戒作业模拟及绩效测试系统：项目文档,
   date: 2024-03-14,
-  tags: [ 项目, 文档, 本科科研 ],
+  tags: [ 文档, 本科科研, 项目 ],
   draft: false,
   archive: true,
   badge: 项目

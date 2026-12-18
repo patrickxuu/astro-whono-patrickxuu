@@ -15,7 +15,7 @@
 
 *最后更新：2026/11/8 17:00 UTC +08:00*
 
-- Email: patr1ck.xu@outlook.com
+- Email: patrick.xuu@outlook.com
 - GitHub: https://github.com/patrickxuu
 
 ## 教育经历

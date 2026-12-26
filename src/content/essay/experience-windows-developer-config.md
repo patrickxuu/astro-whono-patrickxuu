@@ -5,7 +5,8 @@
   tags: [ 微软, 开源, 体验 ],
   draft: false,
   archive: true,
-  badge: 体验
+  badge: 体验,
+  updatedAt: 2026-12-27
 }
 ---
 
@@ -26,6 +27,7 @@ Project Zenith 项目想必是需要肥马轻裘的家庭条件才能够拥有�
 
 > 其实主包个人非常喜欢这一类脚本工具。作为一个经常因为环境配置而重装系统的人，有一个不及预期的开发环境真的会疯掉的。这种时候这样的一站式解决方案其实相当不错，至少可以快速帮你在开发环境配置与美观性上达到平衡。这次体验也是为主包下次重装系统做一下前期准备。
 
+
 ## 前期准备
 
 由于主包的电脑已经被各路开发环境占据，不太能体现此脚本的完整执行流程，故本次体验先在虚拟机中进行。
@@ -39,6 +41,7 @@ Project Zenith 项目想必是需要肥马轻裘的家庭条件才能够拥有�
 | 硬盘分配 | 64 GB NVMe |
 
 > 微软居然在 26H2 又堵死了这么多跳过 OOBE 登录的办法，真是坏事做尽……😭
+
 
 ## Windows Dev Config 部分
 
@@ -57,6 +60,14 @@ Project Zenith 项目想必是需要肥马轻裘的家庭条件才能够拥有�
 ```
 irm https://aka.ms/devconfig/full/setup.ps1 | iex
 ```
+
+或（标准体验，推荐）：
+
+```
+irm https://aka.ms/devconfig/standard/setup.ps1 | iex
+```
+
+注：这里推荐使用标准体验，因为完整体验会导致两项 Edge 设置会由策略接管，这些设置会写入注册表项下，随后 Edge 会显示“由你的组织管理”，并将这两项设置置灰（不可编辑）。看着会让人比较不舒服，不过下文的图片会用完整体验来做示例。
 
 2. 随后会要求获取管理员权限，便会进入脚本初始化阶段（微软称之为：Calm OS setup）。这一步会优先完成 PowerShell 7 的安装，以便后续 WinGet 脚本的实现。
    
@@ -96,6 +107,16 @@ irm https://aka.ms/devconfig/full/setup.ps1 | iex
 
 ## WSL Comfort 部分
 
+### 可选配置项
+
+- 可选择的 shell：zsh 或 bash；
+- 可选的 Starship 命令提示符；
+- 可选安装现代 CLI 工具：fzf、rg、fd、bat、eza、zoxide、jq；
+- 可选的剪贴板功能及 open 命令兼容层，即 pbcopy、pbpaste、open 这三个命令；
+- 可选安装 Homebrew；
+- 可选的 Git 默认配置；
+- 一个采用 Cascadia Code Nerd Font 字体并应用了主题的 Windows Terminal 配置文件。
+
 ### 配置步骤
 
 在 Windows 终端 PowerShell 选项卡中输入并执行：
@@ -103,6 +124,26 @@ irm https://aka.ms/devconfig/full/setup.ps1 | iex
 ```
 irm https://aka.ms/devconfig/wsl-comfort/setup.ps1 | iex
 ```
+
+<figure class="figure">
+  <img src="/images/archive/experience-windev-config/14.png" alt="WSL Comfort 初始化安装" />
+  <figcaption class="figure-caption">WSL Comfort 初始化安装</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="/images/archive/experience-windev-config/15.png" alt="WSL Comfort 完成安装" />
+  <figcaption class="figure-caption">WSL Comfort 完成安装</figcaption>
+</figure>
+
+### 大致体验
+
+<figure class="figure">
+  <img src="/images/archive/experience-windev-config/16.png" alt="WSL Comfort 呈现效果" />
+  <figcaption class="figure-caption">WSL Comfort 呈现效果</figcaption>
+</figure>
+
+对于 WSL 这部分内容就比较“见仁见智”了，因为确实也会有很多人就喜欢原生的 Ubuntu 样式。不过主包还是比较吃 zsh 这种风格的：一个当然是相当好看的颜值、另一个也是因为可以直观参考当前的 Git 状态和相关版本号信息。
+
 
 ## Workloads 部分
 

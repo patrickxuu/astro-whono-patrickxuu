@@ -57,7 +57,16 @@ Little moments from space travelling — pieced together into Xuu Space.
   </figure>
 </div>
 
-### 天津的冬天
+### 登黄山
 
-备考日记 Space travelling，未完待续。
+人生天地间，忽如远行客。这是我第一次来到黄山，非常幸运经历了黄山最美的一场大雪，看到山谷里长出的云海，黄山的每一处都是好风景。走在一级级山路上，在感慨壮美的山巅之余，也看见挑山工的不易还有古步道的惊险。人类真是好伟大的存在，能够战胜和征服如此险峻的大山。“登黄山，天下无山，观止矣”！
+
+<div style="display: flex; gap: 16px;">
+  <figure class="figure" style="flex: 1; margin: 0;">
+    <img src="/images/memo/memo-26-05.jpg" style="width: 100%;" />
+  </figure>
+  <figure class="figure" style="flex: 1; margin: 0;">
+    <img src="/images/memo/memo-26-06.jpg" style="width: 100%;" />
+  </figure>
+</div>
 

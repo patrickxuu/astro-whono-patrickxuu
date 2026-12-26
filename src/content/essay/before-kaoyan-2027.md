@@ -3,7 +3,7 @@
   title: 写在 2027 考研前夜,
   date: 2026-12-19,
   publishedAt: 2026-12-19T00:00:00+08:00,
-  tags: [ 记念 ],
+  tags: [ 记念, 随笔 ],
   draft: false,
   archive: true
 }

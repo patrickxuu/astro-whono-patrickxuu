@@ -6,7 +6,7 @@
   draft: false,
   archive: true,
   badge: 体验,
-  updatedAt: 2026-12-27
+  updatedAt: 2026-12-29
 }
 ---
 
@@ -174,3 +174,34 @@ irm https://aka.ms/devconfig/wsl-comfort/setup.ps1 | iex
 ### 配置步骤
 
 关于这部分内容体验，由于主包是重度 WinUI 3 开发爱好者，所以后续会主要以这个工作负载来进行体验。
+
+<figure class="figure">
+  <img src="/images/archive/experience-windev-config/17.png" alt="Workloads WinUI 3 初始化安装" />
+  <figcaption class="figure-caption">Workloads WinUI 3 初始化安装</figcaption>
+</figure>
+
+建议安装这里的内容时可以关掉自己电脑的网络代理（如果网络代理速度超快或者没有流量焦虑的话可以忽略 ~ ），然后可以打开任务管理器监控一下网络情况。主包这里下载可能大概花了 5 分钟左右，安装也是 5 分钟左右，总体相比前面的模块还是非常快的。
+
+<figure class="figure">
+  <img src="/images/archive/experience-windev-config/18.png" alt="Workloads WinUI 3 完成安装" />
+  <figcaption class="figure-caption">Workloads WinUI 3 完成安装</figcaption>
+</figure>
+
+终端在完成模块部署后会自动退出，随后可以看到我们的 Visual Studio 以及与 WinUI 开发相关的 2 个负载。
+
+
+## 一些总结
+
+重装 Windows 或者换一台新电脑，在安装好系统之后，对开发来说最麻烦的还是配置环境：关闭 Windows 上的各种没用小功能和广告，打开文件扩展名和一些高级设置项，装 Git、VS Code、Python、Node.js，再配置 WSL、Ubuntu，可能后面还要装 Visual Studio 之类的各种 IDE ……
+
+这些事情都不难，就是又多又碎，又容易遗漏。这次的 Windows Developer Config 项目就是在剑指这些长期困扰的烦恼。
+
+总体而言，主包还是非常推荐这个开源项目的。其一，Dev Config 中的大多数内容都是我们开发时不可或缺的，与其一个个找安装包安装，其实还不如用一句命令直接无脑完成。其二，Oh My Posh 还有 Zsh 真的非常好看，还是愿意为颜值体验的哈哈哈哈哈哈 ~
+
+只需要这样三个命令，无论是准备一台完整的 Windows 开发机，还是只想快速搭一套 Python、Java、WinUI 开发环境，都可以直接使用现成的配置脚本快速完成。
+
+优点说完了，下面是问题部分。逃不过的一个点当然就是网络环境，主包之前在学校用校园网 IPv6 直连代理的时候其实还没有发现网络会是个大问题，回到家用运营商宽带之后才发现人间险恶。而且坏蛋微软其实没有做特别好的进度条以及中断设计，导致我们卡住的时候还是只能中断然后重新运行部署，多出来的各种检测和跳过项目还是会占据很多时间的。
+
+碎碎念一下，主包在网络卡住中断重试的循环里大概重复了十多次……😢
+
+其次是主包个人的小想法，后续如果可以给用户选择新的 Dev Config 安装在 Windows 或者 WSL 上就更好了。

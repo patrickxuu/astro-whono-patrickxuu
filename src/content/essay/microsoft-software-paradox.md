@@ -136,6 +136,13 @@
 
 说到新功能，大家可能知道 Windows 11 在 26H2 冬季更新版本中大致更新了任务栏停靠位置和大小自定义、开始菜单更完整的个性化支持、WinUI 现代运行对话框、现代搜索界面。从我的措辞你也能够感觉到，这些功能理应是微软在 Windows 11 的第一个版本就提供的内容，却被拖了整整 5 年……甚至已经来到了 AI Agent 飞速发展的当下……微软你到底有多少阿三工程师啊。
 
+<figure class="figure">
+  <img src="/images/archive/microsoft-software-paradox/14.png" alt="Windows 运行对话框设置" />
+  <figcaption class="figure-caption">Windows 运行对话框设置</figcaption>
+</figure>
+
+甚至，微软你明明知道怎么体验自己的新功能啊，“运行对话框”这个设置项不是做得相当完备嘛……巨硬你这家伙多做几个这种设置项是会让史山代码祖坟冒烟嘛？
+
 
 ## 软件安装、订阅管理体验
 
@@ -169,6 +176,22 @@ PowerToys 应该说是目前微软比较重视的官方开源项目了。本人�
 </figure>
 
 这部分微软实现的仅仅只有能够管理 Office 订阅，并且仅仅只有网页端版本（Windows 系统设置里只有一个订阅的超链接指向网页端）。我认为这是完完全全不足的，和上面的软件安装体验一并构成了 Windows 上奇烂无比的软件管理体验以及大量无法管理的垃圾软件。
+
+再提一下这个 Microsoft 365 订阅吧……为什么同一个 Microsoft 365 个人版学生订阅，在 Windows 设置里就是不会好好读取显示，就非要继续显示你那个广告。更加过分的是，微软你甚至知道这个问题，[已订阅的 Microsoft 365 在设置中不显示](https://learn.microsoft.com/zh-cn/answers/questions/5570259/microsoft365)。
+
+> 独立顾问：通过学生优惠购买的个人版，你是不是在购买的时候有确认过学校邮箱地址？这个个人版本和普通个人版功能上是一样的，但是背后的产品SKU是不一样的，所以不同价格，这也会导致Windows 设置识别问题。
+
+为啥会有厂商知道有个 Bug 却压根不管也不改……你苹果叔叔不知道多久以前就能做好的订阅管理你偏偏抄都不会抄（ps. 这里的微软账号网页端还连深色模式都没适配……）
+
+<figure class="figure">
+  <img src="/images/archive/microsoft-software-paradox/15.png" alt="微软账号订阅管理网页" />
+  <figcaption class="figure-caption">微软账号订阅管理网页</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="/images/archive/microsoft-software-paradox/16.png" alt="微软账号订阅管理设置" />
+  <figcaption class="figure-caption">微软账号订阅管理设置</figcaption>
+</figure>
 
 
 ## AI 时代下混乱的产品线

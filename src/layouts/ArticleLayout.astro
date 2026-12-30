@@ -167,26 +167,40 @@ const hasShare = shareLinks.length > 0 || showPoster || showCopyLink;
     </div>
 
     {hasToc ? (
-      <nav class:list={['article-toc', { 'article-toc--wide-num': hasWideTocNumbers }]} aria-label="文章目录">
-        <p class="article-toc__title">
-          <span class="article-toc__label"><UiIcon name="toc" class="article-toc__icon" size={14} />On this page</span>
-        </p>
-        <ul class="article-toc__list">
-          {tocHeadings.map((heading) => (
-            <li>
-              <a
-                class="article-toc__link"
-                href={`#${heading.slug}`}
-                data-depth={heading.depth}
-                data-level={heading.level}
-              >
-                {heading.number ? <span class="article-toc__num" aria-hidden="true">{heading.number}</span> : null}
-                <span class="article-toc__text">{heading.text}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <>
+        <button
+          id="article-toc-toggle"
+          type="button"
+          class="icon-button float-action article-toc-toggle"
+          aria-label="文章目录"
+          aria-controls="article-toc"
+          aria-expanded="false"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <UiIcon name="toc" class="icon" />
+        </button>
+        <nav id="article-toc" class:list={['article-toc', { 'article-toc--wide-num': hasWideTocNumbers }]} aria-label="文章目录">
+          <p class="article-toc__title">
+            <span class="article-toc__label"><UiIcon name="toc" class="article-toc__icon" size={14} />On this page</span>
+          </p>
+          <ul class="article-toc__list">
+            {tocHeadings.map((heading) => (
+              <li>
+                <a
+                  class="article-toc__link"
+                  href={`#${heading.slug}`}
+                  data-depth={heading.depth}
+                  data-level={heading.level}
+                >
+                  {heading.number ? <span class="article-toc__num" aria-hidden="true">{heading.number}</span> : null}
+                  <span class="article-toc__text">{heading.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </>
     ) : null}
 
     <div class="prose">

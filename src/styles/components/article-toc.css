@@ -5,18 +5,26 @@
   flex-direction: column;
 }
 
-.article-toc {
+.article-toc,
+.float-action.article-toc-toggle {
   display: none;
 }
 
-/* 断点推导：目录最小距正文 32px（起点落在 shell 右内边距内 16px），宽 160px，此时目录右缘 = shell 右缘 + 144px。
-   1440px 窗口下即便有 17px 经典滚动条，目录距滚动条仍约 17px；再低则须移动或收窄正文。
-   间距随窗口加宽（目录单独右移，正文不动）：50vw - 694px 使目录距窗口右缘恒约 24px（含 17px 滚动条）/ 32px（无滚动条），
-   约 1452px 起超过 32px，约 1580px 起封顶 96px，避免超宽屏上目录脱离正文。 */
+.article-body--toc .prose :is(h2, h3) {
+  scroll-margin-block-start: 56px;
+}
+
+/* 保持正文位置和目录间距不变，用右侧余量加宽目录。
+   可用宽度 = shell 外侧留白 + 内容区内边距 - 栏间距 - 视口边缘预留（含滚动条余量）。
+   目录从 1440px 视口下的 160px 起步，在 1680px 达到 280px 上限。 */
 @media (min-width: 1440px) {
   .article-body--toc {
-    --article-toc-inline-size: 160px;
-    --article-toc-gap: clamp(32px, 50vw - 694px, 96px);
+    --article-toc-gap: 32px;
+    --article-toc-inline-size: clamp(
+      160px,
+      50vw - var(--layout-shell-max-inline-size) / 2 + var(--pad-x) - var(--article-toc-gap) - 26px,
+      280px
+    );
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--article-toc-inline-size);
     /* 目录跨标题与正文两行；1fr 吸收目录高出的部分，避免撑开标题行。 */
@@ -36,10 +44,6 @@
     grid-row: 2;
   }
 
-  .article-body--toc .prose :is(h2, h3) {
-    scroll-margin-block-start: 56px;
-  }
-
   .article-toc {
     grid-column: 2;
     grid-row: 1 / span 2;
@@ -50,6 +54,70 @@
     max-block-size: calc(100vh - 112px);
     font-size: 13px;
     line-height: 1.6;
+  }
+}
+
+/* 窄屏复用同一份目录。面板向按钮的左上方展开，长目录在面板内滚动。 */
+@media (width < 1440px) {
+  .article-body--toc {
+    --article-toc-toggle-bottom: calc(var(--float-bottom) + var(--float-step));
+    --article-toc-panel-gap: 6px;
+    --article-toc-panel-bottom: calc(var(--article-toc-toggle-bottom) + var(--float-size) + var(--article-toc-panel-gap));
+  }
+
+  .article-body--toc[data-toc-stacked] {
+    --article-toc-toggle-bottom: calc(var(--float-bottom) + 2 * var(--float-step));
+  }
+
+  .float-action.article-toc-toggle {
+    display: inline-flex;
+    bottom: var(--article-toc-toggle-bottom);
+  }
+
+  .article-toc-toggle[aria-expanded="true"]::before {
+    border-color: var(--muted);
+  }
+
+  .article-toc {
+    position: fixed;
+    z-index: 7;
+    right: var(--float-right);
+    bottom: var(--article-toc-panel-bottom);
+    display: flex;
+    flex-direction: column;
+    inline-size: min(300px, 78vw, calc(100vw - var(--float-right) - 16px));
+    max-block-size: min(320px, 40dvh, calc(100dvh - var(--article-toc-panel-bottom) - 12px));
+    overflow: hidden;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    box-shadow: 0 8px 26px rgb(0 0 0 / 14%);
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.75);
+    transform-origin: calc(100% - var(--float-size) / 2) calc(100% + var(--float-size) / 2 + var(--article-toc-panel-gap));
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1), visibility 220ms;
+  }
+
+  .article-toc-toggle[aria-expanded="true"] + .article-toc {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .article-toc .article-toc__title {
+    margin: 0 0 6px;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .article-toc .article-toc__list {
+    overscroll-behavior: contain;
   }
 }
 
@@ -161,6 +229,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .article-toc,
   .article-toc__link {
     transition: none;
   }

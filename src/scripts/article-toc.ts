@@ -1,4 +1,4 @@
-// 文章右侧目录的当前章节高亮；目录链接本身是原生 hash 导航，不依赖本脚本。
+// 文章目录的浮层与当前章节高亮；目录链接仍使用原生 hash 导航。
 // 标题顶部越过此线即视为进入该章节。与 article-toc.css 中标题的 scroll-margin-block-start（56px）配套：
 // 跳转后标题停在 56px，须越线；紧随其后的 H3（约 56 + 59px）不得越线。
 const ACTIVE_LINE_OFFSET = 80;
@@ -40,8 +40,12 @@ const readLocationHashId = () => {
 };
 
 export const initArticleToc = () => {
-  const list = document.querySelector<HTMLElement>('.article-toc__list');
-  if (!list) return;
+  const panel = document.getElementById('article-toc');
+  const list = panel?.querySelector<HTMLElement>('.article-toc__list');
+  const toggle = document.getElementById('article-toc-toggle');
+  if (!panel || !list) return;
+
+  const isExpanded = () => toggle?.getAttribute('aria-expanded') === 'true';
 
   const entries = Array.from(list.querySelectorAll<HTMLAnchorElement>('.article-toc__link')).flatMap((link) => {
     const heading = document.getElementById(link.getAttribute('href')?.slice(1) ?? '');
@@ -75,8 +79,8 @@ export const initArticleToc = () => {
 
   const update = () => {
     ticking = false;
-    // 断点只由 CSS 决定：目录隐藏（display: none）时 offsetParent 为 null，跳过布局读取。
-    if (!list.offsetParent) return;
+    // 窄屏时不为已收起的浮层持续读取正文布局；宽屏按钮由 CSS 隐藏。
+    if (toggle?.offsetWidth && !isExpanded()) return;
 
     const viewportHeight = window.innerHeight;
     const hashId = readLocationHashId();
@@ -95,6 +99,33 @@ export const initArticleToc = () => {
     ticking = true;
     window.requestAnimationFrame(update);
   };
+
+  if (toggle) {
+    const collapse = () => toggle.setAttribute('aria-expanded', 'false');
+
+    toggle.addEventListener('click', () => {
+      if (isExpanded()) {
+        collapse();
+        return;
+      }
+      toggle.setAttribute('aria-expanded', 'true');
+      scheduleUpdate();
+      const activeLink = entries[activeIndex]?.link;
+      if (activeLink) keepLinkVisible(activeLink);
+    });
+    toggle.addEventListener('astro-whono:toc-dismiss', collapse);
+
+    document.addEventListener('click', (event) => {
+      if (!isExpanded() || !(event.target instanceof Element) || toggle.contains(event.target)) return;
+      if (!panel.contains(event.target) || event.target.closest('.article-toc__link')) collapse();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.key !== 'Escape' || !isExpanded()) return;
+      event.preventDefault();
+      collapse();
+      toggle.focus({ preventScroll: true });
+    });
+  }
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);

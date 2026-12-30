@@ -1,6 +1,8 @@
 const body = document.body;
 const readerExit = document.getElementById('reader-exit');
 const readerExitAnchor = readerExit?.closest('.reader-exit-anchor') as HTMLElement | null;
+const tocToggle = document.getElementById('article-toc-toggle');
+const tocContainer = tocToggle?.closest('.article-body--toc');
 const mobileMq = window.matchMedia('(max-width: 900px)');
 
 const prefersReducedMotion = () =>
@@ -45,8 +47,9 @@ const setReaderExitInline = (inlineVisible: boolean) => {
 };
 
 const initFloatingActions = () => {
-  if (!isLongPage()) return;
+  if (!isLongPage() && !tocToggle) return;
 
+  const floatingTocMq = tocToggle ? window.matchMedia('(width < 1440px)') : null;
   let scrollTopBtn: HTMLButtonElement | null = null;
   let threshold = Math.max(600, window.innerHeight * 2);
   let ticking = false;
@@ -67,9 +70,11 @@ const initFloatingActions = () => {
     const y = window.scrollY || document.documentElement.scrollTop || 0;
     const scrolledPast = y >= threshold;
     const isReading = isReaderOn();
-    const floatExit = isReading && mobileMq.matches && scrolledPast;
+    const stackReaderExit = isReading && mobileMq.matches;
+    const floatExit = stackReaderExit && scrolledPast;
+    const useFloatingToc = floatingTocMq?.matches === true;
 
-    if (mobileMq.matches) {
+    if (mobileMq.matches || useFloatingToc) {
       ensureScrollTop();
       if (scrollTopBtn) {
         scrollTopBtn.dataset.stack = floatExit ? 'true' : 'false';
@@ -77,6 +82,15 @@ const initFloatingActions = () => {
       setVisible(scrollTopBtn, scrolledPast);
     } else {
       setVisible(scrollTopBtn, false);
+    }
+
+    if (tocToggle) {
+      const showToc = useFloatingToc && scrolledPast;
+      tocContainer?.toggleAttribute('data-toc-stacked', stackReaderExit);
+      setVisible(tocToggle, showToc);
+      if (!showToc && tocToggle.getAttribute('aria-expanded') === 'true') {
+        tocToggle.dispatchEvent(new Event('astro-whono:toc-dismiss'));
+      }
     }
 
     if (readerExit) {

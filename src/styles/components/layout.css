@@ -1313,15 +1313,21 @@ body[data-reading="immersive"] .reader-toggle .icon-book-open {
   height: 20px;
 }
 
-/* 浮动动作按钮（回到顶部 / 阅读模式浮层） */
-.float-action {
+/* 浮动动作按钮（回到顶部 / 阅读模式浮层 / 文章目录） */
+body {
   --float-bottom: calc(16px + env(safe-area-inset-bottom));
-  --float-gap: 10px;
+  --float-right: calc(var(--pad-x) + env(safe-area-inset-right));
+  --float-size: 44px;
+  --float-step: calc(var(--float-size) + 10px);
+}
+
+.float-action {
   position: fixed;
-  right: calc(var(--pad-x) + env(safe-area-inset-right));
+  top: auto;
+  right: var(--float-right);
   bottom: var(--float-bottom);
-  width: 44px;
-  height: 44px;
+  width: var(--float-size);
+  height: var(--float-size);
   border-radius: 999px;
   border: 0;
   background: transparent;
@@ -1358,7 +1364,7 @@ body[data-reading="immersive"] .reader-toggle .icon-book-open {
 }
 
 .scroll-top[data-stack="true"] {
-  bottom: calc(var(--float-bottom) + var(--float-gap) + 44px);
+  bottom: calc(var(--float-bottom) + var(--float-step));
 }
 
 @media (prefers-reduced-motion: reduce) {

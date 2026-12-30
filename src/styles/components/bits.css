@@ -445,42 +445,6 @@
   background: transparent;
 }
 
-.bits-controls__actions > button {
-  flex: 0 0 auto;
-  height: var(--bits-control-h);
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: #fff;
-  font-size: 14px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-:root[data-theme="dark"] .bits-controls__actions > button {
-  background: #222;
-  border-color: #4b4b4b;
-  color: #f0f0f0;
-}
-
-.bits-controls__actions > button.new {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid #111;
-  background: #111;
-  color: #fff;
-}
-
-:root[data-theme="dark"] .bits-controls__actions > button.new {
-  color: var(--text);
-  border-color: var(--border);
-  background: var(--panel);
-}
-
 .bits-status {
   min-height: 4px;
   font-size: 12px;
@@ -489,16 +453,6 @@
 
 .bits-status:empty {
   min-height: 0;
-}
-
-.bits-draft-load-status {
-  min-height: 16px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.bits-draft-load-status[data-tone="error"] {
-  color: var(--accent);
 }
 
 .bits-noscript-note {
@@ -561,26 +515,6 @@
 
 #bits-list > .bit-card:first-child {
   margin-top: 0;
-}
-
-.bits-controls__actions > button.new[data-loading="true"] {
-  opacity: 0.92;
-  cursor: progress;
-}
-
-.bits-controls__actions > button.new[data-loading="true"] .new-icon {
-  animation: bits-new-pulse 1s ease-in-out infinite;
-}
-
-@keyframes bits-new-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.55;
-  }
 }
 
 .bit-card--search-result {
@@ -777,10 +711,6 @@
     width: 100%;
     min-width: 0;
     margin-left: 0;
-  }
-
-  .bits-controls__actions > button {
-    min-height: var(--bits-control-h);
   }
 
   .bit-media {
@@ -1014,10 +944,6 @@
     border-color: transparent;
     border-left-color: var(--bits-mobile-divider);
     box-shadow: none;
-  }
-
-  .bits-controls__actions > button.new {
-    display: none;
   }
 
   .bit-media {

@@ -41,7 +41,23 @@ describe('about directives markdown transform', () => {
     );
 
     expect(html).toContain('src="/blog/author/avatar.webp"');
-    expect(html).toContain('href="https://alice.example/"');
+  });
+
+  it('opens friend cards in a new tab without changing regular about links', async () => {
+    const html = await renderAboutMarkdown(
+      [
+        ':::friend{name="Alice" url="https://alice.example"}',
+        'Engineer',
+        ':::',
+        '',
+        '[本站文章](/archive/example/)',
+        '[发送邮件](mailto:hello@example.com)'
+      ].join('\n')
+    );
+
+    expect(html).toContain('<a class="friend-card" href="https://alice.example/" target="_blank" rel="noopener noreferrer">');
+    expect(html).toContain('<a href="/archive/example/">本站文章</a>');
+    expect(html).toContain('<a href="mailto:hello@example.com">发送邮件</a>');
   });
 
   it('groups whitespace-separated friend and FAQ directive runs', async () => {

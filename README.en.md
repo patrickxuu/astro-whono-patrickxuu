@@ -124,7 +124,7 @@ npm run audit:prod
 <summary><strong>Post-deploy checklist</strong></summary>
 
 - Home page / list pages / detail pages are accessible
-- RSS endpoints are accessible (`/rss.xml` and section feeds)
+- RSS endpoints are accessible (`/rss.xml` and `/archive/rss.xml`)
 - With `SITE_URL` set: canonical / `og:url` point to your domain
 - No network requests to demo-domain resources
 
@@ -238,7 +238,6 @@ Once either tab icon slot (SVG or PNG) is customized, the other empty slot no lo
 
 - `/rss.xml` (default feed; uses the same archive items as `/archive/rss.xml`)
 - `/archive/rss.xml` (archive feed)
-- `/essay/rss.xml`
 
 Setting `SITE_URL` is recommended for deployment (affects absolute links in RSS/OG/canonical).
 

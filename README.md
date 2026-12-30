@@ -125,7 +125,7 @@ npm run audit:prod
 <summary><strong>部署后检查</strong></summary>
 
 - 首页 / 列表 / 详情页可访问
-- RSS 可访问（`/rss.xml` 及分栏 RSS）
+- RSS 可访问（`/rss.xml` 和 `/archive/rss.xml`）
 - 设置 `SITE_URL` 后：canonical / `og:url` 指向你的域名
 - Network 不再请求演示域名资源
 
@@ -239,7 +239,6 @@ npm run audit:prod
 
 - `/rss.xml`（默认 RSS；与 `/archive/rss.xml` 使用同源归档数据）
 - `/archive/rss.xml`（归档订阅）
-- `/essay/rss.xml`
 
 部署时建议设置 `SITE_URL`（影响 RSS/OG/canonical 的绝对链接）。
 

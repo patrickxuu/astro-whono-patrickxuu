@@ -114,7 +114,8 @@ export const runProductionArtifactCheck = async (options = {}) => {
     'dist/robots.txt',
     'dist/rss.xml',
     'dist/archive/rss.xml',
-    'dist/essay/rss.xml',
+    'dist/essay/index.html',
+    'dist/essay/index.json',
     'dist/index.html',
     'dist/about/index.html',
     'dist/admin/index.html',
@@ -145,6 +146,12 @@ export const runProductionArtifactCheck = async (options = {}) => {
   expect(
     !existsSync('dist/api/admin/images/cloud/delete'),
     'Removed cloud image delete API artifact should not be generated'
+  );
+
+  expect(!existsSync('dist/essay/rss.xml'), 'Removed Essay RSS feed should not be generated');
+  expect(
+    !/<a\b[^>]*>\s*RSS\s*<\/a>/.test(readText('dist/essay/index.html')),
+    'Essay listing should not render a header RSS link'
   );
 
   const robotsTxt = readText('dist/robots.txt');
@@ -345,15 +352,12 @@ export const runProductionArtifactCheck = async (options = {}) => {
 
   const defaultRssXml = readText('dist/rss.xml');
   const archiveRssXml = readText('dist/archive/rss.xml');
-  const essayRssXml = readText('dist/essay/rss.xml');
 
   const defaultRssLinks = getRssItemLinks(defaultRssXml);
   const archiveRssLinks = getRssItemLinks(archiveRssXml);
-  const essayRssLinks = getRssItemLinks(essayRssXml);
 
   expect(archiveRssLinks.length > 0, 'Archive RSS does not contain any item links');
   expect(defaultRssLinks.length > 0, 'Default RSS does not contain any item links');
-  expect(essayRssLinks.length > 0, 'Essay RSS does not contain any item links');
 
   const sampleArchiveLink = archiveRssLinks[0];
   expect(
@@ -363,10 +367,6 @@ export const runProductionArtifactCheck = async (options = {}) => {
   expect(
     defaultRssLinks.includes(sampleArchiveLink),
     `Default RSS is missing archive item link: ${sampleArchiveLink}`
-  );
-  expect(
-    essayRssLinks.includes(sampleArchiveLink),
-    `Essay RSS is missing archive item link: ${sampleArchiveLink}`
   );
   expect(
     sitemapXml.includes(`<loc>${sampleArchiveLink}</loc>`),
@@ -392,17 +392,17 @@ export const runProductionArtifactCheck = async (options = {}) => {
     `Archive detail page still contains admin CSS tokens: ${sampleArchiveHtmlPath}`
   );
 
-  const latestEssayLink = essayRssLinks[0];
-  const latestEssayHtmlPath = normalizeArchiveDetailPath(latestEssayLink);
+  // The essay index includes unarchived posts, just like detail-page navigation.
+  const essayIndex = JSON.parse(readText('dist/essay/index.json'));
+  expect(essayIndex.length > 0, 'Essay index does not contain any items');
+  const latestEssayHtmlPath = path.join('dist', 'archive', essayIndex[0].slug, 'index.html');
   const latestEssayHtml = readText(latestEssayHtmlPath);
   expect(
     !PREV_LINK_PATTERN.test(latestEssayHtml),
     `Latest essay detail page should not render a prev link: ${latestEssayHtmlPath}`
   );
 
-  const oldestEssayLink = essayRssLinks.at(-1);
-  expect(oldestEssayLink, 'Essay RSS does not contain an oldest item link');
-  const oldestEssayHtmlPath = normalizeArchiveDetailPath(oldestEssayLink);
+  const oldestEssayHtmlPath = path.join('dist', 'archive', essayIndex.at(-1).slug, 'index.html');
   const oldestEssayHtml = readText(oldestEssayHtmlPath);
   expect(
     !NEXT_LINK_PATTERN.test(oldestEssayHtml),

@@ -70,3 +70,6 @@ Little moments from space travelling — pieced together into Xuu Space.
   </figure>
 </div>
 
+### 新年
+
+现在是 2026 年 12 月 31 日，那么祝我们在新的一年都能继续「 活在爱里面 」 ！

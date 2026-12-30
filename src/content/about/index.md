@@ -20,7 +20,7 @@
 ## 朋友们 & Links
 
 :::friend{name="PurpleWei" url="https://purplewei.github.io/" avatar="https://www.patrickxuu.top/author/avatar_purplewei.png"}
-♾️进步 ~
+是很厉害的紫薇姐，♾️进步 ~ 🥰
 :::
 
 :::friend{name="星河旅馆" url="https://www.starryz.top/" avatar="https://www.starryz.top/author/avatar.webp"}
